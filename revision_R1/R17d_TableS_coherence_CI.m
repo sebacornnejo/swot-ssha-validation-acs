@@ -1,7 +1,6 @@
 %% R17d_TableS_coherence_CI.m
-% [Repository copy, R1 revision] Only the path lines marked [repo] were adapted to the repository
-% convention: run from the data root (the folder holding the input files); outputs are written to
-% ./output, ./figures or ./tables under that folder. The computation is unchanged.
+% Path lines marked [repo] assume the script is run from the data root (the folder holding the input files);
+% outputs are written to ./output, ./figures or ./tables under that folder.
 % Supporting Information table: band-mean coherence (2-10 d) of Fig. 4a with analytical 95% CI
 % (Bendat & Piersol 2010; Thomson & Emery 2014). Marks DACs significantly below the IB-only value
 % (paired Monte Carlo bootstrap of 30-d windows, p < 0.05). Reads output/R17b_results.mat.

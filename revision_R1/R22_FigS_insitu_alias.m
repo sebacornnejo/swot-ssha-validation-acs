@@ -1,22 +1,21 @@
-%% R22_FigS_insitu_alias.m -- DRAFT supplementary / appendix figure (reply to comment 22)
-% [Repository copy, R1 revision] Only the path lines marked [repo] were adapted to the repository
-% convention: run from the data root (the folder holding the input files); outputs are written to
-% ./output, ./figures or ./tables under that folder. The computation is unchanged.
+%% R22_FigS_insitu_alias.m — Figure S2 (Supporting Information)
+% Path lines marked [repo] assume the script is run from the data root (the folder holding the input files);
+% outputs are written to ./output, ./figures or ./tables under that folder.
 % (a-e) Power spectra of the continuous in situ sea level (tides removed with FES2022b, no atmospheric
 %       correction), one panel per station (manuscript order, north -> south), with the AR(1) red-noise
 %       spectrum and its 95% confidence interval, the 2-10 d band, the 4.56-d SWOT period and the two
 %       nearest periods that alias onto 4.56 d with the 0.99349-d revisit (30.5 h and 19.6 h).
-%       Spectral method as in ../../Major/05_Poli2025_Positioning/FrequencySpectra_InSitu_SWOT (Welch, Tukey 0.5, 50% overlap,
+%       Spectral method: Welch, Tukey 0.5, 50% overlap,
 %       AR(1) red noise with chi-square 95% CI and effective DOF), here with 30-day segments.
 % (f)   Time-distance diagram: lag of maximum correlation (2-10 d band, hourly) of each station behind
 %       Vega-Pleyade (southernmost) vs its distance from it, with the SWOT phase speed (12.86 +- 3.46 m/s)
-%       drawn as in Fig. 6b. All south->north pairs (11-16 m/s) are written to the values file.
-% Style : Times New Roman; station colours of the Fig. 1 map legend; SWOT mean/std as in Fig. 6b.
-% Input : ../../Major/05_Poli2025_Positioning/FrequencySpectra_InSitu_SWOT/output/Spectra_series_and_PSD.mat (V1_TidesOnly)
+%       drawn as in Fig. 7b. All south->north pairs (11-16 m/s) are written to the values file.
+% Style : Times New Roman; station colours of the Fig. 1 map legend; SWOT mean/std as in Fig. 7b.
+% Input : output/Spectra_series_and_PSD.mat (V1_TidesOnly)
 % Output: figures/FigS_insitu_alias.png (+ .pdf), output/FigS_insitu_alias_values.txt
 clear; clc; close all;
 HERE = pwd;   % [repo] was: fileparts(mfilename('fullpath'))
-S = load(fullfile(HERE, 'output', 'Spectra_series_and_PSD.mat'));   % [repo] was: ../../Major/05_Poli2025_Positioning/FrequencySpectra_InSitu_SWOT/output/
+S = load(fullfile(HERE, 'output', 'Spectra_series_and_PSD.mat'));   % [repo]
 V = S.SER.V1_TidesOnly; st = S.st;
 FIG = fullfile(HERE, 'figures'); OUT = fullfile(HERE, 'output');
 FONT = 'Times New Roman'; FS = 10;
@@ -141,7 +140,7 @@ for j = 1:numel(H)   % speed only where the lag exceeds the 1-h resolution
     if L(j, 2) > 1, sp = sprintf('%.1f', L(j, 1)*1e3/(L(j, 2)*3600)); else, sp = '- (lag <= 1 h resolution)'; end
     fprintf(fid, '%s | %.0f | %d | %.2f | %s\n', H(j).name, L(j, 1), L(j, 2), L(j, 3), sp);
 end
-fprintf(fid, '\nAll south -> north pairs (cited in the response: 11-16 m/s)\npair | distance km | lag h | r | speed m/s\n');
+fprintf(fid, '\nAll south -> north pairs (11-16 m/s)\npair | distance km | lag h | r | speed m/s\n');
 for n = 1:size(R, 1); fprintf(fid, '%s | %.0f | %d | %.2f | %.1f\n', names{n}, R(n, 1), R(n, 2), R(n, 3), R(n, 1)*1e3/(R(n, 2)*3600)); end
 fclose(fid);
 exportgraphics(fig, fullfile(FIG, 'FigS_insitu_alias.png'), 'Resolution', 300);

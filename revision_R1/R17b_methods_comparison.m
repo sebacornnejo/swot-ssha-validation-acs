@@ -1,9 +1,8 @@
-%% R17b_methods_comparison.m
-% [Repository copy, R1 revision] Only the path lines marked [repo] were adapted to the repository
-% convention: run from the data root (the folder holding the input files); outputs are written to
-% ./output, ./figures or ./tables under that folder. The computation is unchanged.
-% Internal check (NOT for the paper): does the answer to the reviewer depend on HOW the
-% uncertainty of the band-averaged coherence (2-10 d) is estimated?
+%% R17b_methods_comparison.m — uncertainty and significance of the band-averaged coherence (2-10 d)
+% Path lines marked [repo] assume the script is run from the data root (the folder holding the input files);
+% outputs are written to ./output, ./figures or ./tables under that folder.
+% Step 2 of Table S3: compares estimators of the uncertainty; its output (output/R17b_results.mat)
+% is read by R17d_TableS_coherence_CI.m.
 %
 % Same pipeline as Fig. 4 (mslpv1; copied from R17_coherence_CI.m, which reproduces
 % Master_TEST1 exactly). Four approaches compared:

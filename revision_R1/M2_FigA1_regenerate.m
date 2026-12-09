@@ -1,16 +1,9 @@
-%% M2_FigA1_regenerate.m — Reviewer 2, Major 2/3: Figure [FIG-DYN] (main text; formerly Figure S1 / A1) with corrected pairing
-% [Repository copy, R1 revision] Only the path lines marked [repo] were adapted to the repository
-% convention: run from the data root (the folder holding the input files); outputs are written to
-% ./output, ./figures or ./tables under that folder. The computation is unchanged.
-% M3 (2026-11-30): x tick labels at FS-6 (no overlap); panel titles use eta_dyn instead of D; outputs renamed FigDYN_dynamic_component.(png|pdf). Values unchanged.
-% Copy of SWOT/asimetria_swot_vs_insituv5.m (submitted Fig. S1) with TWO changes only:
-%   (1) the IB-reference and DAC series are paired by nearest overpass within +-1 h
-%       (match_tol), instead of intersect(round(t*86400)). The exact-second intersect matched
-%       only 36/97 overpasses for DAC-CalVal and DAC-MSAS at San Matias (3-decimal datenums in
-%       Paper_2025a/FES2022vsFES2022/SBE26_FES2022vFES2022.xlsx, sheets CalVal/MSAS).
-%   (2) inputs read from the SWOT root; outputs written to this folder (figures/, output/).
-% FVR definition unchanged (option A): FVR = 1 - var(SSHA_DAC)/var(SSHA_IB) on the residual series
-% at the overpass times (mean removed, pchip to uniform daily grid, linear detrend), i.e. NOT band-limited.
+%% M2_FigA1_regenerate.m — Figure 6: dynamic component of the DAC (eta_dyn)
+% Coherence of eta_dyn with the IB-corrected series and its coherence-weighted lag (2-10 day band),
+% and FVR = 1 - var(SSHA_DAC)/var(SSHA_IB), for the in situ (top) and SWOT (bottom) records.
+% The IB-reference and DAC series are paired by nearest overpass within +-1 h (match_tol).
+% Path lines marked [repo] assume the script is run from the data root (the folder holding the input files);
+% outputs are written to ./output, ./figures or ./tables under that folder.
 % Run: matlab -batch "run('M2_FigA1_regenerate.m')"
 %% =======================================================================
 %  TEST 2 (V4) - VARIANTE IB ERA5 MSLP
@@ -85,7 +78,7 @@ for i = 1:nS
         end
         if isempty(t_d); continue; end
 
-        [ia, ibx] = match_tol(t_ib, t_d, 1/24);   % CHANGED: nearest overpass within +-1 h
+        [ia, ibx] = match_tol(t_ib, t_d, 1/24);   % nearest overpass within +-1 h
 
         if numel(ia) < 30 && numel(t_ib) == numel(t_d)
             ia = (1:numel(t_ib))'; ibx = ia;
@@ -208,7 +201,7 @@ end
 fprintf('[EXCEL GUARDADO]: %s\n', xls);
 
 %% ========================= FUNCIONES LOCALES ============================
-function [ia, ib] = match_tol(t1, t2, tol)   % ADDED (M2): nearest-time pairing within tol (days)
+function [ia, ib] = match_tol(t1, t2, tol)   % nearest-time pairing within tol (days)
     ia = []; ib = [];
     for k = 1:numel(t1)
         [d, j] = min(abs(t2 - t1(k)));
@@ -224,10 +217,10 @@ function heat20(ax, M, rows, cols, ttl, cl, cmap, fmt, FONT, FS, showY)
     if showY, yl = rows; else, yl = repmat({''},1,numel(rows)); end
 
     set(ax,'YDir','reverse','XTick',1:numel(cols),'XTickLabel',cols, ...
-        'XTickLabelRotation',0, ... % M3 (2026-11-30): horizontales, con fuente menor en el eje x (ver abajo)
+        'XTickLabelRotation',0, ... % horizontales, con fuente menor en el eje x (ver abajo)
         'YTick',1:numel(rows),'YTickLabel',yl,'TickLabelInterpreter','none', ...
         'FontName',FONT,'FontSize',FS,'Layer','top');
-    ax.XAxis.FontSize = FS-6;   % M3 (2026-11-30): con FS=20, 'MSAS'/'SIROCCO' se superponían y 'ERA5' quedaba cortada
+    ax.XAxis.FontSize = FS-6;   % con FS=20, 'MSAS'/'SIROCCO' se superponían y 'ERA5' quedaba cortada
 
     xlim(ax,[0.5 numel(cols)+0.5]); ylim(ax,[0.5 numel(rows)+0.5]);
 

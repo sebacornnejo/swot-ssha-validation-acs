@@ -1,22 +1,21 @@
-%% R1_2_misfit_byConstituent.m
-% [Repository copy, R1 revision] Only the path lines marked [repo] were adapted to the repository
-% convention: run from the data root (the folder holding the input files); outputs are written to
-% ./output, ./figures or ./tables under that folder. The computation is unchanged.
-% Reviewer 1, comment 2: per-constituent RMS misfit of the five tide models at the five stations.
+%% R1_2_misfit_byConstituent.m — Text S1, Figure S1 and Table S2
+% Path lines marked [repo] assume the script is run from the data root (the folder holding the input files);
+% outputs are written to ./output, ./figures or ./tables under that folder.
+% Per-constituent RMS misfit of the five tide models at the five stations.
 % Same inputs and computation as Fig. 2 (SWOT/evalTidesModes_<station>_05_07.m, sections 1-6):
 %   misfit_c = sqrt(0.5*((A_m cos g_m - A_r cos g_r)^2 + (A_m sin g_m - A_r sin g_r)^2))
-% and RSS = sqrt(sum_c misfit_c^2) (standard definition adopted in Reviewer2/Minor/10).
-% Regional comparison (2026-12-04): RSS of each constituent over the five stations,
-%   RREG(c,m) = sqrt(sum_s misfit(c,m,s)^2); the two lowest are labelled in each panel (2026-12-04b).
+% and RSS = sqrt(sum_c misfit_c^2) (standard root-sum-square definition).
+% Regional comparison: RSS of each constituent over the five stations,
+%   RREG(c,m) = sqrt(sum_s misfit(c,m,s)^2); the two lowest are labelled in each panel.
 %
 % - Each 05_07 script is run as a read-only copy in tempdir (print/writetable/saveas disabled);
 %   no file in SWOT/ is written or modified.
 % - San Matias: SWOT/tidal_pyFES_components_sbe26_sm.xlsx was overwritten on 22-Dec-2025 with
-%   another record (see Reviewer2/Minor/10). The in situ (pyFES) constituents of the CalVal record
+%   another record. The in situ (pyFES) constituents of the CalVal record
 %   are recovered from Paper_2025a/ComparacionMareasFES2022total/_sbe26SM_FES2022_vs_pyFES_byConstituent.xlsx
 %   (16-Dec-2025, columns Amp_pyFES_cm / Pha_pyFES_deg), written to inputs/ and used in the copy.
 %   The recovery is accepted only if it reproduces the Fig. 2a values (18-Dec-2025 panel).
-% - Colours: RGB sampled from the bars of Fig. 2 in the submitted manuscript (word/media/image2.png).
+% - Colours as in Fig. 2.
 clear; clc; close all;
 HERE = pwd;   % [repo] was: fileparts(mfilename('fullpath'))
 ROOT = pwd;   % [repo] data root (holds evalTidesModes_<station>_05_07.m and the inputs); was: extractBefore(HERE, [filesep 'Paper_2026a'])
@@ -75,7 +74,7 @@ assert(all(ok), 'Replica does not reproduce Fig. 2; stop.');
 nC = numel(CONS);
 M = nan(nC,nM,nS); A = nan(nC,nS);
 for s = 1:nS, M(:,:,s) = D{s}.misfit; A(:,s) = D{s}.amp_pyfes(:); end
-RSS = squeeze(sqrt(sum(M.^2,1)));            % nM x nS, standard RSS (Minor/10)
+RSS = squeeze(sqrt(sum(M.^2,1)));            % nM x nS, standard RSS
 SHARE = 100 * M.^2 ./ reshape(sum(M.^2,1),1,nM,nS);   % % of RSS^2 contributed by each constituent
 RREG = sqrt(sum(M.^2,3));                     % nC x nM, RSS of each constituent over the five stations
 RALL = sqrt(sum(RSS.^2,2))';                  % 1 x nM, RSS over all constituents and stations

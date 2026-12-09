@@ -1,8 +1,6 @@
-# R22_pass_timing.py -- pass times of SWOT track 007 (CalVal phase) and sweep time of one pass.
-# [Repository copy, R1 revision] Only the path lines marked [repo] were adapted to the repository
-# convention: run from the data root (the folder holding the input files); outputs are written to
-# ./output under that folder. The computation is unchanged.
-# 1) Writes output/swot_pass_times.csv (98 MATLAB datenums) from the field of Fig. 6
+# R22_pass_timing.py -- pass times of SWOT track 007 (CalVal phase) and sweep time of one pass (Text S2).
+# Path lines marked [repo] assume the script is run from the data root; outputs are written to ./output.
+# 1) Writes output/swot_pass_times.csv (98 MATLAB datenums) from the field of Fig. 7
 #    (swot007L3_processed_IB_filtered_track_line.mat, swot_filtered/t). Other R22 scripts read this file.
 # 2) Prints the intervals between passes (one revisit vs gaps).
 # 3) Prints the time a pass needs to sweep 41.15-53 S (swotL2_pata007.mat, centre line).

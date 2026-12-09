@@ -1,12 +1,9 @@
-# R22_verify_sampling_claims.py -- re-verification (27-nov-2026, night) of every sampling claim used in the
-# [Repository copy, R1 revision] Only the path lines marked [repo] were adapted to the repository
-# convention: run from the data root (the folder holding the input files); outputs are written to
-# ./output under that folder. The computation is unchanged.
-# reply and in Text S5, from the data actually used in Fig. 6 (not from the nominal pass list).
-#   1) valid passes of the Fig. 6 field (swot007L3_processed_IB_filtered_track_line.mat), intervals and gaps
+# R22_verify_sampling_claims.py -- sampling statements of Text S2, computed from the data used in Fig. 7
+# Path lines marked [repo] assume the script is run from the data root; outputs are written to ./output.
+#   1) valid passes of the Fig. 7 field (swot007L3_processed_IB_filtered_track_line.mat), intervals and gaps
 #   2) spectral window |W(f)|^2 of the VALID pass times (peaks, largest value in 0.05-0.95 cpd)
 #   3) phase advance of a 4.56-d wave per interval type
-#   4) the 19 crest pairs behind 12.86 +- 3.46 m/s (parsed from gif_hovL3_CTW_SWOTIB_ASO_04.m): duration and
+#   4) the 19 crest pairs behind 12.86 +- 3.46 m/s (parsed from figures/Fig06.m): duration and
 #      whether any pair spans a 2-d or the 4-d gap, or an empty pass
 #   5) time base of the continuous in situ series (V1, FES2022b removed): residual M2 amplitude
 #      (a clock offset of a few hours would leave a large semidiurnal residual)
@@ -49,7 +46,7 @@ for i, (a, b) in enumerate(xp):
     note = '; '.join('overlaps %.0f-d gap %s->%s' % (gg[2], d(gg[0]), d(gg[1])) for gg in span) or 'within regular sampling'
     P('   pair %2d: %s -> %s (%.2f d), %+.1f m/s | %s' % (i + 1, d(a), d(b), b - a, v[i], note))
 # 5) in situ time base
-h = h5py.File(os.path.join(HERE, 'output', 'Spectra_series_and_PSD.mat'), 'r')   # [repo] was: ../../Major/05_Poli2025_Positioning/FrequencySpectra_InSitu_SWOT/output/
+h = h5py.File(os.path.join(HERE, 'output', 'Spectra_series_and_PSD.mat'), 'r')   # [repo]
 V = h['SER/V1_TidesOnly']
 for k in range(V['tc'].shape[0]):
     name = ''.join(chr(c) for c in np.array(h[V['name'][k, 0]]).ravel())

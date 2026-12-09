@@ -1,15 +1,11 @@
-%% R17_coherence_CI.m
-% [Repository copy, R1 revision] Only the path lines marked [repo] were adapted to the repository
-% convention: run from the data root (the folder holding the input files); outputs are written to
-% ./output, ./figures or ./tables under that folder. The computation is unchanged.
-% Reviewer: "Absence of statistical significance in the coherences of Section 3.3".
-% Internal check (NOT a new figure for the paper): uncertainty of the band-averaged
-% coherence (2-10 d) of Fig. 4a and significance of the differences between corrections.
+%% R17_coherence_CI.m — uncertainty of the band-averaged coherence (2-10 d) of Fig. 4a
+% Path lines marked [repo] assume the script is run from the data root (the folder holding the input files);
+% outputs are written to ./output, ./figures or ./tables under that folder.
+% Step 1 of Table S3 (then R17b_methods_comparison.m and R17d_TableS_coherence_CI.m).
 %
 % Pipeline = cross_spectral_analysis_swot_vs_insitu_mslpv1.m (same series, same cleaning,
-% pchip to uniform grid, detrend, Welch 30-d Hann, 50% overlap) -- copied from
-% ../01_SanMatias_Representativeness/R1_SM_spatial_representativeness.m (variant ORIG,
-% which reproduces Estadisticas_Spectra/Master_TEST1_Spectral_Coherence.xlsx).
+% pchip to uniform grid, detrend, Welch 30-d Hann, 50% overlap); reproduces
+% Estadisticas_Spectra/Master_TEST1_Spectral_Coherence.xlsx.
 %
 % Uncertainty: delete-one-segment jackknife over the K Welch segments (Thomson & Chave, 1991),
 % applied to z = atanh(sqrt(mean band gamma^2)); 95% CI with Student t(K-1).

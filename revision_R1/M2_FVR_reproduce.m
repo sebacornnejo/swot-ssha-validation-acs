@@ -1,27 +1,14 @@
-%% M2_FVR_reproduce.m  —  Reviewer 2, Major concern 2 (FVR, Eq. S2 / A2; "23 cm")
-% [Repository copy, R1 revision] Only the path lines marked [repo] were adapted to the repository
-% convention: run from the data root (the folder holding the input files); outputs are written to
-% ./output, ./figures or ./tables under that folder. The computation is unchanged.
-% Reproduces Figure S1 (FVR, coherence, control correlation) EXACTLY as computed by
-% SWOT/asimetria_swot_vs_insituv5.m (the script that produced
-% Estadisticas_MSLP/Master_TEST2_Asimetria_Dinamica_v4_MSLP.xlsx, i.e. the submitted values),
-% and adds the quantities needed to (i) state the formula that was actually implemented and
-% (ii) identify how the "approximately 23 cm of added variability" was obtained.
-%
-% Implemented FVR (v5, line 131-132):
-%   FVR = 100*(1 - var(SSHA_DAC)/var(SSHA_IB))
-%   on residual series (tide-removed with FES2022b, IB- or DAC-corrected) sampled at the SWOT
-%   overpass times, outlier-cleaned, mean-removed, intersected, interpolated (pchip) to a
-%   uniform ~daily grid and linearly detrended. NOT band-pass filtered.
-%
-% Extra diagnostics (cm units):
-%   s2_ib, s2_dac      variances (cm^2)          ds2 = s2_dac - s2_ib (cm^2)
-%   s_ib, s_dac        std (cm)                  ds  = s_dac - s_ib   (cm)
-%   sq_ds2             sqrt(|ds2|) (cm)          s_D = std(eta_dyn)   (cm)
-%   FVRb               band-limited FVR, 2-10 d: 1 - int(P_dac)/int(P_ib) over 2-10 d
-%                      (Welch, same 30-d Hann window and 50% overlap as the coherence)
-%
-% Run:  matlab -batch "run('<this file>')"
+%% M2_FVR_reproduce.m — Fractional variance reduction (FVR) at San Matías (Table A1)
+% FVR = 100*(1 - var(SSHA_DAC)/var(SSHA_IB)) on the residual series (tide removed with FES2022b,
+% IB- or DAC-corrected) at the SWOT overpass times, outlier-cleaned, mean-removed, interpolated
+% (pchip) to a uniform ~daily grid and linearly detrended, for the SWOT and in situ records.
+% Modes: 'tol_1h'    IB and DAC series paired by nearest overpass within +-1 h
+%                    (FVR_pct: full residual series; FVRband_2_10d_pct: 2-10 day band)
+%        'tol_noJun' as 'tol_1h', excluding the 8-11 June 2023 storm surge
+% Band-limited FVR: 1 - int(P_dac)/int(P_ib) over 2-10 d (Welch, 30-d Hann window, 50% overlap).
+% Path lines marked [repo] assume the script is run from the data root (the folder holding the input files);
+% outputs are written to ./output, ./figures or ./tables under that folder.
+% Run:  matlab -batch "run('M2_FVR_reproduce.m')"
 clear; close all; clc;
 HERE = pwd;   % [repo] was: fileparts(mfilename('fullpath'))
 ROOT = pwd;   % [repo] data root; was: extractBefore(HERE, [filesep 'Paper_2026a'])
@@ -34,7 +21,7 @@ dacs       = {'Trad','CalVal','MSAS','SIROCCO','ERA5'};
 config.max_homogeneity_iterations = 5;
 
 R = table();   % long-format results
-modes = {'v5_exact','tol_1h','tol_noJun'};   % v5: intersect on round(t*86400); tol: nearest pass within 1 h; tol_noJun: tol_1h without the 8-11 Jun 2023 storm surge (sensitivity)
+modes = {'tol_1h','tol_noJun'};   % tol_1h: nearest pass within 1 h; tol_noJun: tol_1h without the 8-11 Jun 2023 storm surge
 for im = 1:numel(modes)
 mode = modes{im};
 for i = 1:numel(estaciones)
@@ -55,7 +42,7 @@ for i = 1:numel(estaciones)
                 [t_d, in_d, sw_d] = load_and_clean(f_d, '', false, config);
         end
         if isempty(t_d) || isempty(t_ib); continue; end
-        % ---- identical to v5 -------------------------------------------------
+        % ---- pairing -------------------------------------------------
         if strcmp(mode,'v5_exact')
             key_ib = round(t_ib*86400); key_d = round(t_d*86400);
             [~, ia, ibx] = intersect(key_ib, key_d);
@@ -123,7 +110,7 @@ for k = 1:height(R)
 end
 fclose(fid); type(fullfile(OUT,'M2_FVR_reproduce.txt'));
 
-%% ================= matching with tolerance (added for M2) =================
+%% ================= matching with tolerance =================
 function [ia, ib] = match_tol(t1, t2, tol)
     ia = []; ib = [];
     for k = 1:numel(t1)
