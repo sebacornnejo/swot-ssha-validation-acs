@@ -65,7 +65,7 @@ Scripts that produce the figures and tables added or changed during the revision
 |---|---|---|
 | Fig. 1 | `figures/Fig01.m` | Unchanged. |
 | Fig. 2 | `revision_R1/Fig02_RSS_standard.m` | RSS misfit of the five tide models, √(Σ_c RMS_c²) over the 11 common constituents. Reads the tidal evaluations of `evalTidesModes_<station>_05_07.m` in the data root. |
-| Fig. 3 | `figures/Fig03.m` | Unchanged. |
+| Fig. 3 | `revision_R1/Fig03_IB_skill.m` | Inverted-barometer skill of the five pressure products (ERA5 MSLP, CFSv2, ECMWF, ERA5 surface pressure and GFS) against the native SWOT L2 IB. Same computation as `figures/Fig03.m`, with GFS included. |
 | Fig. 4 | `figures/Fig04.m` | Unchanged. |
 | Fig. 5 | `figures/Fig05.m`, `figures/compute_swot_insitu_stats.m` | Unchanged. |
 | Fig. 6 (new) | `revision_R1/M2_FigA1_regenerate.m` | Dynamic component of the DAC (η_dyn): coherence and weighted lag in the 2–10 day band, and FVR, for the in situ and SWOT records. Formerly Fig. S1. IB and DAC series paired by the nearest overpass within ±1 h. Saves `figures/FigDYN_dynamic_component.png/.pdf` and `output/FigA1_asymmetry_corrected_pairing.xlsx`. |
