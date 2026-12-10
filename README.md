@@ -1,4 +1,4 @@
-# Analysis Code — *On the Accuracy of SWOT Sea Surface Height Over a Wide Macrotidal Shelf: A Case Study on the Argentine Continental Shelf*
+# Analysis Code — SWOT sea surface height validation over the Argentine Continental Shelf
 
 **Authors:** Cornejo-Guzmán S.E., Saraceno M., Ruiz-Etcheverry L.A., Birol F., Lyard F.
 
@@ -53,6 +53,12 @@ Each script saves its figure under the same name as the manuscript figure it pro
 | `tidesGOT55constituents.py` | Extracts constituents from **GOT5.5**, combining ocean and load tides via complex addition. |
 | `tidesfromFES2022b.py` | Generates high-resolution (1-minute) tidal elevation time series for each station over the SWOT CalVal period using **FES2022b** via **pyTMD**. |
 
+### `data_download/` — data access
+
+| File | Description |
+|---|---|
+| `download_swot_007.py` | Downloads the SWOT L2 KaRIn Low Rate SSH Expert files (version D, PGD0) of pass 007 for the 1-day CalVal cycles from the AVISO+ THREDDS server. The native inverted-barometer correction (`inv_bar_cor`) used as the reference in Fig. 3 is read from these files. Requires an AVISO+ account: each user must add their own credentials in the script or set the environment variables `AVISO_USER` and `AVISO_PASS`. |
+
 ### `revision_R1/` — scripts added for the revised manuscript (R1)
 
 Scripts that produce the figures and tables added or changed during the revision. Path lines marked `[repo]` assume the scripts are run from the data root (the folder that holds the input files); outputs are written to `./output`, `./figures` and `./tables` under that folder. The element produced by each script is listed in the map below.
@@ -65,7 +71,7 @@ Scripts that produce the figures and tables added or changed during the revision
 |---|---|---|
 | Fig. 1 | `figures/Fig01.m` | Unchanged. |
 | Fig. 2 | `revision_R1/Fig02_RSS_standard.m` | RSS misfit of the five tide models, √(Σ_c RMS_c²) over the 11 common constituents. Reads the tidal evaluations of `evalTidesModes_<station>_05_07.m` in the data root. |
-| Fig. 3 | `revision_R1/Fig03_IB_skill.m` | Inverted-barometer skill of the five pressure products (ERA5 MSLP, CFSv2, ECMWF, ERA5 surface pressure and GFS) against the native SWOT L2 IB. Same computation as `figures/Fig03.m`, with GFS included. |
+| Fig. 3 | `figures/Fig03.m` | Unchanged. |
 | Fig. 4 | `figures/Fig04.m` | Unchanged. |
 | Fig. 5 | `figures/Fig05.m`, `figures/compute_swot_insitu_stats.m` | Unchanged. |
 | Fig. 6 (new) | `revision_R1/M2_FigA1_regenerate.m` | Dynamic component of the DAC (η_dyn): coherence and weighted lag in the 2–10 day band, and FVR, for the in situ and SWOT records. Formerly Fig. S1. IB and DAC series paired by the nearest overpass within ±1 h. Saves `figures/FigDYN_dynamic_component.png/.pdf` and `output/FigA1_asymmetry_corrected_pairing.xlsx`. |
