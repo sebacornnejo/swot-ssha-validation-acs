@@ -32,7 +32,7 @@ Each script saves its figure under the same name as the manuscript figure it pro
 | `Fig02.m` | Total Root Sum Square (RSS) misfit of the five tide models against in situ constituents (pyFES harmonic analysis), grouped bar chart per station plus summary table. |
 | `Fig03.m` | Skill of the inverse-barometer series built from different pressure products (ERA5 MSLP, CFSv2, ECMWF IFS HRES, ERA5 sp) against the SWOT L2 IB reference: correlation, RMSE, centred RMSD, and variability ratio per station. |
 | `Fig04.m` | Cross-spectral synthesis of SWOT vs in situ SSHA per correction: mean squared coherence (2–10 d), coherence-weighted phase lag, and variance ratio. |
-| `Fig05.m` | R² bubble maps of SWOT vs in situ SSHA: (a) no correction, (b) tide + IB, (c) the five DAC products per station. |
+| `Fig05.m` | R² bubble maps of SWOT vs in situ SSHA: (a) no correction, (b) tide + IB, (c) the five DAC products per station. The three panels share one colour scale and one bubble-size scale. |
 | `Fig06.m` | Latitude–time Hovmöller of high-pass-filtered SSHA (IB-only) with coastal-trapped-wave phase-velocity estimates; manual axes/date-tick layout. |
 | `Fig07.m` | Same pipeline as `Fig06.m` in a two-panel subplot layout, with extended per-latitude Lomb-Scargle diagnostics (peak-rank medians and spectral energy partition) printed to the console. |
 | `Fig08.m` | SWOT-derived geostrophic velocities vs Aquadopp currents under the tide + IB correction: time series and spatial/temporal-filter sensitivity (plots the output of `compute_swot_adcp_inputs.py`). |
@@ -57,7 +57,7 @@ Each script saves its figure under the same name as the manuscript figure it pro
 
 | File | Description |
 |---|---|
-| `download_swot_007.py` | Downloads the SWOT L2 KaRIn Low Rate SSH Expert files (version D, PGD0) of pass 007 for the 1-day CalVal cycles from the AVISO+ THREDDS server. The native inverted-barometer correction (`inv_bar_cor`) used as the reference in Fig. 3 is read from these files. Requires an AVISO+ account: each user must add their own credentials in the script or set the environment variables `AVISO_USER` and `AVISO_PASS`. |
+| `download_swot_007.py` | Downloads the SWOT L2 KaRIn Low Rate SSH Expert files (version D, PGD0) of pass 007 for the 1-day CalVal cycles from the AVISO+ THREDDS server. The native inverted-barometer correction (`inv_bar_cor`) used as the reference in Fig. C1 (Appendix C) is read from these files. Requires an AVISO+ account: each user must add their own credentials in the script or set the environment variables `AVISO_USER` and `AVISO_PASS`. |
 
 ### `revision_R1/` — scripts added for the revised manuscript (R1)
 
@@ -71,20 +71,20 @@ Scripts that produce the figures and tables added or changed during the revision
 |---|---|---|
 | Fig. 1 | `figures/Fig01.m` | Unchanged. |
 | Fig. 2 | `revision_R1/Fig02_RSS_standard.m` | RSS misfit of the five tide models, √(Σ_c RMS_c²) over the 11 common constituents. Reads the tidal evaluations of `evalTidesModes_<station>_05_07.m` in the data root. |
-| Fig. 3 | `figures/Fig03.m` | Unchanged. |
-| Fig. 4 | `figures/Fig04.m` | Unchanged. |
-| Fig. 5 | `figures/Fig05.m`, `figures/compute_swot_insitu_stats.m` | Unchanged. |
-| Fig. 6 (new) | `revision_R1/M2_FigA1_regenerate.m` | Dynamic component of the DAC (η_dyn): coherence and weighted lag in the 2–10 day band, and FVR, for the in situ and SWOT records. Formerly Fig. S1. IB and DAC series paired by the nearest overpass within ±1 h. Saves `figures/FigDYN_dynamic_component.png/.pdf` and `output/FigA1_asymmetry_corrected_pairing.xlsx`. |
-| Fig. 7 | `figures/Fig06.m` (submitted Fig. 6) | Hovmöller of SSHA, IB only. `figures/Fig07.m` is an alternative two-panel layout of the same analysis. |
-| Fig. 8 | — | Aquadopp profiles (submitted Fig. 7). |
-| Fig. 9 | `figures/Fig08.m` (submitted Fig. 8), `figures/compute_swot_adcp_inputs.py` | Geostrophic velocities vs Aquadopp, IB only. |
-| Table A1 | `revision_R1/M2_FVR_reproduce.m` | FVR at San Matías: mode `tol_1h`, columns `FVR_pct` (full residual series) and `FVRband_2_10d_pct` (2–10 day band); mode `tol_noJun`, column `FVR_pct` (8–11 June 2023 excluded). Writes `output/M2_FVR_reproduce.xlsx/.txt`. |
-| Fig. B1 | `revision_R1/FigB1_Hovmoller_DACs.m` | Hovmöller of the SSHA corrected with each of the five DACs (formerly Fig. S2). |
-| Fig. C1 (new) | `revision_R1/C1_DACtrad_motor.py` → `revision_R1/FigC1_DACtrad.m` | Same as Fig. 9 with the operational DAC (DAC-Trad, native L3 channel); fixed 71% barotropic layer. |
-| Fig. C2 | `figures/FigS3_SI.m` (submitted Fig. S3), `figures/compute_swot_adcp_inputs.py` | Same as Fig. 9 with DAC-SIROCCO. |
+| Fig. 3 | `figures/Fig04.m` (submitted Fig. 4) | Cross-spectral diagnostics per station and correction. |
+| Fig. 4 | `figures/Fig05.m` (submitted Fig. 5), `figures/compute_swot_insitu_stats.m` | R² bubble maps. Since v1.1.3 the three panels share one bubble-size scale; in earlier versions panel (c) drew each bubble with about one quarter of the area used in panels (a) and (b) for the same R². |
+| Fig. 5 | `revision_R1/M2_FigA1_regenerate.m` | Dynamic component of the DAC (η_dyn): coherence and weighted lag in the 2–10 day band, and FVR, for the in situ and SWOT records. Formerly Fig. S1. IB and DAC series paired by the nearest overpass within ±1 h. Saves `figures/FigDYN_dynamic_component.png/.pdf` and `output/FigA1_asymmetry_corrected_pairing.xlsx`. |
+| Fig. 6 | `figures/Fig06.m` (submitted Fig. 6) | Hovmöller of SSHA, IB only. `figures/Fig07.m` is an alternative two-panel layout of the same analysis. |
+| Fig. 7 | — | Aquadopp profiles (submitted Fig. 7). |
+| Fig. 8 | `figures/Fig08.m` (submitted Fig. 8), `figures/compute_swot_adcp_inputs.py` | Geostrophic velocities vs Aquadopp, IB only. |
+| Fig. A1 | `revision_R1/FigB1_Hovmoller_DACs.m` | Hovmöller of the SSHA corrected with each of the five DACs (formerly Fig. S2). |
+| Fig. B1 | `revision_R1/C1_DACtrad_motor.py` → `revision_R1/FigC1_DACtrad.m` | Same as Fig. 8 with the operational DAC (DAC-Trad, native L3 channel); fixed 71% barotropic layer. |
+| Fig. B2 | `figures/FigS3_SI.m` (submitted Fig. S3), `figures/compute_swot_adcp_inputs.py` | Same as Fig. 8 with DAC-SIROCCO. |
+| Fig. C1 | `figures/Fig03.m` (submitted Fig. 3) | Inverse-barometer intercomparison against the SWOT L2 IB, moved from the main text to Appendix C. |
+| Table D1 | `revision_R1/M2_FVR_reproduce.m` | FVR at San Matías: mode `tol_1h`, columns `FVR_pct` (full residual series) and `FVRband_2_10d_pct` (2–10 day band); mode `tol_noJun`, column `FVR_pct` (8–11 June 2023 excluded). Writes `output/M2_FVR_reproduce.xlsx/.txt`. |
 | Table S1 | — | Unchanged from the submitted SI. |
 | Text S1, Figure S1, Table S2 | `revision_R1/R1_2_misfit_byConstituent.m` | Per-constituent RMS misfit of the five tide models at the five stations, and RSS of each constituent over the stations. Runs read-only copies of `evalTidesModes_<station>_05_07.m` (in the data root) and checks the result against Fig. 2. Saves `figures/FigS_RMSmisfit_byConstituent.pdf/.png` and `tables/R1_2_misfit_byConstituent.xlsx/.txt/.mat`. |
-| Table S3 | `revision_R1/R17_coherence_CI.m` → `revision_R1/R17b_methods_comparison.m` → `revision_R1/R17d_TableS_coherence_CI.m` | Band-averaged (2–10 d) coherence of Fig. 4a with analytical 95% confidence intervals; asterisks from the paired Monte Carlo bootstrap of 30-day windows; chance level from random-phase surrogates. Run in this order (`R17b` reads `output/R17_results.mat`; `R17d` reads `output/R17b_results.mat`). Writes `tables/TableS_coherence_CI.xlsx/.md`. |
+| Table S3 | `revision_R1/R17_coherence_CI.m` → `revision_R1/R17b_methods_comparison.m` → `revision_R1/R17d_TableS_coherence_CI.m` | Band-averaged (2–10 d) coherence of Fig. 3a with analytical 95% confidence intervals; asterisks from the paired Monte Carlo bootstrap of 30-day windows; chance level from random-phase surrogates. Run in this order (`R17b` reads `output/R17_results.mat`; `R17d` reads `output/R17b_results.mat`). Writes `tables/TableS_coherence_CI.xlsx/.md`. |
 | Text S2, Figure S2 | `revision_R1/R22_FigS_insitu_alias.m`, `revision_R1/R22_verify_sampling_claims.py`, `revision_R1/R22_pass_timing.py` | Figure S2: spectra of the continuous in situ records and arrival lags of the 2–10 day signal (reads `output/Spectra_series_and_PSD.mat`, version `V1_TidesOnly`). Text S2: valid passes, revisit intervals, spectral window of the overpass times, phase advance and the 19 crest pairs behind the phase speed (`R22_verify_sampling_claims.py`, which reads the crest pairs from `figures/Fig06.m`), and the sweep time of one pass (`R22_pass_timing.py`). |
 
 

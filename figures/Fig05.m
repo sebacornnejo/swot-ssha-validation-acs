@@ -4,7 +4,8 @@
 %     (c) the 5 DAC series (Trad/CalVal/MSAS/SIROCCO/ERA5), 5 mini-bubbles
 %         per station anchored in open ocean with a leader line to the real
 %         location (avoids overlap when stacked on the geographic position).
-%  Bubble colour and size scale with R^2 [0-100] (OrRd_09 palette).
+%  Bubble colour and size scale with R^2 [0-100] (OrRd_09 palette), with
+%  one size scale shared by the three panels.
 % ========================================================================
 
 clear all; close all; clc;
@@ -73,7 +74,11 @@ val2color = @(v) cmapt(min(100,max(1,round(v))), :);
 % Bubble size scaling
 min_bubble_size = 50;
 max_bubble_size = 1500;
-sz = @(v) min_bubble_size + (v/100)*(max_bubble_size - min_bubble_size);
+% One size scale for the three panels, so that equal R^2 values have equal
+% bubble areas in (a), (b), and (c). The common reduction factor k_scale is
+% set by the space available for the five bubbles per station in panel (c).
+k_scale = 0.2535;
+sz = @(v) (min_bubble_size + (v/100)*(max_bubble_size - min_bubble_size)) * k_scale;
 
 % Pass 7 tracks
 try
@@ -104,9 +109,8 @@ hs = m_scatter(stationLon, stationLat, sz(r2_noCorr), r2_noCorr, ...
     'filled','MarkerEdgeColor',[.25 .25 .25],'LineWidth',1.5);
 set(hs,'Clipping','off');
 % labels: south (Lander/Carina/Vega) to the right, north (SBE26/PDeseado)
-% above; latNudge lowers P. Deseado only
-nudge_a = [0, 0, -0.18, 0, 0];
-htxt = labelText(stationLon, stationLat, r2_noCorr, 0.70, 0.55, nudge_a);
+% above
+htxt = labelText(stationLon, stationLat, r2_noCorr, 0.40, 0.28);
 colormap(hA, cmapt); caxis(hA,[0 100]);
 reorderLayers(hA, hs, htxt);
 title('(a)','FontName','Times New Roman','FontSize',20);
@@ -133,7 +137,7 @@ m_grid('linestyle',':','FontName','Times New Roman','FontSize',20,'xtick',-68:2:
 hs = m_scatter(stationLon, stationLat, sz(r2_IB), r2_IB, ...
     'filled','MarkerEdgeColor',[.25 .25 .25],'LineWidth',1.5);
 set(hs,'Clipping','off');
-htxt = labelText(stationLon, stationLat, r2_IB, 0.70, 0.40);
+htxt = labelText(stationLon, stationLat, r2_IB, 0.40, 0.28);
 colormap(hB, cmapt); caxis(hB,[0 100]);
 reorderLayers(hB, hs, htxt);
 title('(b)','FontName','Times New Roman','FontSize',20);
@@ -168,10 +172,8 @@ anchorLat = [-52.10+deltaSouth, -41.18, -47.75, -52.85+deltaSouth, -53.55+deltaS
 
 % Horizontal spacing between mini-bubbles of the same station (deg lon)
 dLon = 0.62;
-% Size scale unified with (a)/(b): same sz(v) reduced by a constant area
-% factor, so the visual comparison across panels remains valid
-k_scale = 0.2535;
-mini_sz = @(v) sz(v) * k_scale;
+% Same size function as panels (a) and (b)
+mini_sz = sz;
 
 % Column offsets relative to the anchor centre
 colOff = ((1:nDAC) - (nDAC+1)/2) * dLon;   % symmetric around 0
